@@ -1,0 +1,365 @@
+/* keep the cake image centered and nicely shadowed */
+#cake {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2vmin;
+}
+#cake img {
+    max-width: 70vmin;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 12px 30px rgba(0,0,0,0.6));
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    overflow: hidden;
+    background-color: #2b0d12; /* fallback dark edge */
+    /* warm highlight near center that transitions to deep, moody edges */
+    background-image: radial-gradient(circle at 50% 38%,
+        rgba(255,245,235,0.98) 0%,
+        rgba(255,230,215,0.95) 8%,
+        rgba(255,200,180,0.9) 18%,
+        rgba(220,135,145,0.75) 35%,
+        rgba(140,60,75,0.6) 60%,
+        rgba(28,10,12,0.98) 100%);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+#cake-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.candle {
+    position: absolute;
+    width: 3vmin;
+    height: auto;
+}
+
+.flame {
+    position: absolute;
+    width: 3vmin;
+    height: auto;
+    animation: flicker 2s infinite;
+}
+
+.flame:hover {
+    cursor: pointer;
+    scale: 1.1;
+    animation: none;
+}
+
+#candle1 {
+    top: 11vmin;
+    left: 39%;
+}
+#flame1 {
+    top: 8vmin;
+    left: calc(39% - 1px);
+}
+
+#candle2 {
+    top: 8vmin;
+    left: 42%;
+}
+
+#flame2 {
+    top: 5vmin;
+    left: calc(42% - 1px);
+}
+
+#candle3 {
+    top: 15vmin;
+    left: 45%;
+}
+
+#flame3 {
+    top: 12vmin;
+    left: calc(45% - 1px);
+}
+
+#candle4 {
+    top: 10vmin;
+    left: 48%;
+}
+
+#flame4 {
+    top: 7vmin;
+    left: calc(48% - 1px);
+}
+
+#candle5 {
+    top: 11vmin;
+    left: 51%;
+}
+
+#flame5 {
+    top: 8vmin;
+    left: calc(51% - 1px);
+}
+
+#candle6 {
+    top: 14vmin;
+    left: 54%;
+}
+
+#flame6 {
+    top: 11vmin;
+    left: calc(54% - 1px);
+}
+
+#candle7 {
+    top: 11vmin;
+    left: 57%;
+}
+
+#flame7 {
+    top: 8vmin;
+    left: calc(57% - 1px);
+}
+
+#candle8 {
+    top: 14vmin;
+    left: 60%;
+}
+
+#flame8 {
+    top: 11vmin;
+    left: calc(60% - 1px);
+}
+
+
+@keyframes flicker {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        scale: 1.1;
+        opacity: 0.9;
+    }
+}
+
+@keyframes extinguish {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(0.2);
+        opacity: 0;
+    }
+}
+
+.ins {
+    position: absolute;
+    bottom: 5vmin;
+    width: 100%;
+    text-align: center;
+    font-size: 4vmin;
+    color: #fff0e0;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+    font-family: "Press Start 2P", cursive, monospace;
+    image-rendering: pixelated;
+}
+
+#music-control {
+    position: fixed;
+    bottom: 1rem;
+    left: 5%;
+    transform: translateX(-50%);
+    display: none;
+    align-items: left;
+    gap: 0.5rem;
+    z-index: 9999;
+}
+
+#music-toggle {
+    background: rgba(0,0,0,0.02);
+    color: #fff0e0;
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 0.6rem 0.9rem;
+    font-family: "Press Start 2P", monospace;
+    font-size: 0.8rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#music-toggle:hover {
+    background: rgba(255,255,255,0.2);
+    scale: 1.05;
+
+}
+
+@keyframes descend {
+    0% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(700px);
+        opacity: 0;
+    }
+}
+
+@keyframes fadeout{
+    0% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+/* Confetti particle styles */
+#confetti-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9998;
+    overflow: hidden;
+}
+
+.confetti-particle {
+    position: absolute;
+    pointer-events: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 0;
+}
+
+.confetti-red {
+    background-color: #ff0000;
+}
+
+.confetti-blue {
+    background-color: #0099ff;
+}
+
+.confetti-green {
+    background-color: #00dd00;
+}
+
+.confetti-yellow {
+    background-color: #ffdd00;
+}
+
+@keyframes confetti-fall {
+    0% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotateZ(360deg);
+        opacity: 0;
+    }
+}
+
+/* Modal styles */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+.modal.hidden {
+    display: none;
+    opacity: 0;
+}
+
+.modal-content {
+    background: rgba(20, 5, 10, 0.95);
+    border: 2px solid rgba(255, 245, 235, 0.3);
+    border-radius: 12px;
+    padding: 3rem;
+    text-align: center;
+    max-width: 900px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    animation: modal-pop 0.4s ease;
+    overflow-y: auto;
+    max-height: 80vh;
+}
+
+@keyframes modal-pop {
+    0% {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.modal-content h2 {
+    font-family: "Press Start 2P", monospace;
+    color: #ffb463;
+    font-size: 2.5rem;
+}
+
+.modal-content p,ol {
+    font-family: "Press Start 2P", monospace;
+    color: rgba(235, 95, 128, 0.637);
+    font-size: 1rem;
+    margin: 0 0 2rem 0;
+    line-height: 1.5rem;
+}
+
+.modal-content ol {
+    text-align: left;
+    margin-left: 2rem;
+}
+
+.modal-content ol li::marker {
+    color: #ff6d6d;
+}
+
+span {
+    color: #ff6f91;
+    font-weight: bold;
+}
+
+.modal-content li {
+    margin-bottom: 2rem;
+    color: pink;
+}
+
+#close-modal {
+    background: rgba(31, 175, 26, 0.767);
+    color: #fff0e0;
+    border: 1px solid rgba(255, 245, 235, 0.3);
+    padding: 0.8rem 1.5rem;
+    font-family: "Press Start 2P", monospace;
+    font-size: 0.8rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#close-modal:hover {
+    background: rgba(9, 255, 0, 0.767);
+    scale: 1.05;
+}
